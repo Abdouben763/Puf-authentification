@@ -2,8 +2,8 @@
 __pycache__/
 *.pyc
 .mypy_cache/
-Analyse/myenv/
-Analyse/.mypy_cache/
+src/Analyse/myenv/
+src/Analyse/.mypy_cache/
 
 
 # MCU 
