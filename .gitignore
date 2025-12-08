@@ -1,0 +1,14 @@
+# Pyhton 
+__pycache__/
+*.pyc
+.mypy_cache/
+Analyse/myenv/
+Analyse/.mypy_cache/
+
+
+# MCU 
+**/build/
+**/cmake/
+
+
+
