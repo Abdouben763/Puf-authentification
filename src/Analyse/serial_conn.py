@@ -1,7 +1,6 @@
 import serial
 import serial.tools.list_ports
-import database
-from database.database import Database
+from database import Database
 import time
 
 

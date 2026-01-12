@@ -58,6 +58,7 @@ class Database:
         test_data = {
             test_id: "".join(words) for test_id, words in data_by_test.items()
         }
+        self.close()
         return test_data
 
     def close(self):

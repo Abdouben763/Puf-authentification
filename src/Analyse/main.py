@@ -1,8 +1,19 @@
-from database.database import Database
-from serial_comm.serial_connection import Serial_connection
-from processing.mask import PufAnalyzer
+from database import Database
+from pre_processing import PufAnalyzer
+from serial_conn import Serial_connection
+import os
 
-db_path = "./database/puf_Matheodata.db"
-s = Serial_connection()
+base_dir = os.path.dirname(os.path.abspath(__file__))
 
-s.read_data(db_path)
+db_path_stm32f103 = os.path.join(base_dir, "data", "puf_Matheodata.db")
+db_path_stm32l152 = os.path.join(base_dir, "data", "puf_data.db")
+
+
+db = Database(db_path_stm32f103)
+
+
+data = db.load_data_string()
+
+puf_anlayse = PufAnalyzer(data)
+
+mask = puf_anlayse.define_mask()
