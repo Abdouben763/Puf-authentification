@@ -6,7 +6,6 @@
   - Étude des fonctions cryptographiques et les protocoles d'authentification 
 
 ---
-
 ## Novembre 2025
 - Début du travail sur la **SRAM PUF** :  
   - Lecture de la SRAM brute sur deux MCU à l’initialisation, via une fonction appelée au début du **Reset Handler**, avec stockage dans la zone **no-init** déclaré dans le linker script.  
