@@ -8,6 +8,7 @@ class Serial_connection:
     def __init__(self) -> None:
         self.devices = [(0x0483, 0x374B)]  # add devices here
         self.port = None
+        self.serial_connection = None
 
     def detect_port(self):
         for p in serial.tools.list_ports.comports():
@@ -25,11 +26,21 @@ class Serial_connection:
             print("No device")
             return None
 
-        return serial.Serial(self.port, baudrate=baudrate)
+        self.serial_connection = serial.Serial(self.port, baudrate=baudrate)
+        return self.serial_connection
+
+    def disconnect(self):
+        if self.serial_connection and self.serial_connection.is_open:
+            self.serial_connection.close()
+            print("Device disconnected")
+            self.serial_connection = None
+        else:
+            print("No active connection to disconnect")
 
     def read_data(self, db_path):
         db = Database(db_path)
         db.connect()
+        db.create_tables()
         print("Waiting for connection")
         while not self.port:
             s = self.connect()
@@ -47,8 +58,8 @@ class Serial_connection:
             if line.startswith("SRAM["):
                 try:
                     parts = line.split("=")
-                    address = int(parts[0].split("[]")[1].split("]")[0])
-                    bitstring = parts[1].split()
+                    address = int(parts[0].strip().split("[")[1].split("]")[0])
+                    bitstring = parts[1].strip()
                     db.insert_sram_data(test_id, address, bitstring)
 
                 except Exception as e:

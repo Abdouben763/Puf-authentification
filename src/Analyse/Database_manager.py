@@ -42,10 +42,11 @@ class Database:
 
     def insert_sram_data(self, test_id, addr, bitstring):
         self.cursor.execute(
-            "INSERT INTO sram_data (test_id, addr, bitstring) VALUES (?, ?, ?)",
+            "INSERT INTO sram_data (test_id, address, bitstring) VALUES (?, ?, ?)",
             (test_id, addr, bitstring),
         )
-
+        self.conn.commit()
+        
     def load_data_string(self):
         self.connect()
         self.cursor.execute(
