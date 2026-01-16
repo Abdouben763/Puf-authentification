@@ -4,7 +4,9 @@ __pycache__/
 .mypy_cache/
 src/Analyse/myenv/
 src/Analyse/.mypy_cache/
-
+.pytest_cache/
+tree-md.sh
+TREE.md
 
 # MCU 
 **/build/
