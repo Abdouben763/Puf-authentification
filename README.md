@@ -27,49 +27,48 @@ Le projet inclut :
 
 # Structure des fichiers
 /mse12025_puf/ 
-|-- docs/ # Documentation technique et datasheets
-|   |-- BIGTREETECH SKR 3 user manual-1.pdf
-|   |-- stm32f103c8.pdf
-|   |-- stm32l152ze-1.pdf
-|-- src/ # code source du projet 
-|   |-- Analyse/ Scripts python d'Analyse et traitement des données PUF
-|   |   |-- data/ # Les bases de données sqlite
-|   |   |   |-- puf_data.db
-|   |   |   |-- puf_Matheodata.db
-|   |   |-- Database_manager.py
-|   |   |-- __init__.py
-|   |   |-- main.py 
-|   |   |-- Pre_Processing.py
-|   |   |-- Puf_analyzer.py
-|   |   |-- Serial_Connection.py
-|   |   |-- Statistics.py
-|   |-- Authentification/ # Systéme d'Authentification zero knowledge proof 
-|   |   |-- src/
-|   |   |   |-- __init__.py
-|   |   |   |-- zkp_params.py
-|   |   |   --- zkp_simulation.py
-|   |   |-- tests/
-|   |   |   |-- __init__.py
-|   |   |   |-- zkp_test.py
-|   |   |-- Explication.md
-|   |-- FPGA/
-|   |-- Sram_puf/ # Implémentation firmware pour les mcus
-|       |-- Device_STM32F103/
-|       |-- Device_STM32L152/
-|           |-- cmake/
-|           |-- Core/
-|           |-- Drivers/
-|           |-- CMakeLists.txt
-|           |-- CMakePresets.json
-|           |-- Device_STM32L152.ioc
-|           |-- Makefile
-|           |-- startup_stm32l152xe.s
-|           |-- STM32L152XX_FLASH.ld
-|-- README.md
-|-- tree-md.sh
-|-- Updates.md
-
-
+ * docs/ # Documentation technique et datasheets
+   * BIGTREETECH SKR 3 user manual-1.pdf
+   * stm32f103c8.pdf
+   * stm32l152ze-1.pdf
+ * src/ # Code source du projet
+   * Analyse/ # Scripts python d'Analyse et traitement des données PUF
+     * data/ # Les bases de données sqlite
+       * puf_data.db
+       * puf_Matheodata.db
+     * Database_manager.py
+     * __init__.py
+     * main.py
+     * Pre_Processing.py
+     * Puf_analyzer.py
+     * Serial_Connection.py
+     * Statistics.py
+   * Authentification/ # Systéme d'Authentification zero knowledge proof 
+     * src/
+       * __init__.py
+       * zkp_params.py
+       * zkp_simulation.py
+     * tests/
+       * __init__.py
+       * zkp_test.py
+     * Explication.md
+   * FPGA/
+   * Sram_puf/ # Implémentation firmware pour les mcus
+   * Device_STM32F103/
+   * Device_STM32L152/
+   * cmake/
+   * Core/
+   * Drivers/
+   * CMakeLists.txt
+   * CMakePresets.json
+   * Device_STM32L152.ioc
+   * Makefile
+   * startup_stm32l152xe.s
+   * STM32L152XX_FLASH.ld
+ * README.md
+ * TREE.md
+ * tree-md.sh*
+ * Updates.md
 ## Contributeurs
 
 - **Abderrahmane Benchikh**
