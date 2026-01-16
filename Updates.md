@@ -1,3 +1,21 @@
+
+## 16 Janvier 
+ *  Implémentation d'authentification Zero knowledge proof, selon le protocole de Schnorr non interactif dans src/authentification/src/zkp_simulation.py
+    
+    - Création des classes MCU, HOST, et ZKPParametres pour simuler le protocoles
+    - Création des fonctions pour génerer les parametres du protocole dans src/authentification/src/zkp_params.py
+
+
+ * Implémentation des tests du protocoles avec Pytest
+    
+ * Explication du protocole dans src/authentification/src/Explication
+
+## 12 Janvier : 
+ * Ajout de la brache dev 
+ * Ajout des classes Pre_processing pour le traitement des données sram brut, statistics pour les differents stats des données brut
+ * Mise a jour de la base de données
+ 
+
 ## Décembre 2025
 - Application d’un **masque sur la SRAM brute** :  
   - Le masque a été récupéré via Python après plusieurs tests.  
