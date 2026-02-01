@@ -65,7 +65,7 @@ sequenceDiagram
     S->>S: Calcule Engagement : R = G * r
     
     Note right of S: C'est ici qu'on lie le Nonce au calcul<br/>pour empêcher le Rejeu
-    S->>S: Calcule c = Hash(G || Y || R || Nonce)
+    S->>S: Calcule c = Hash(q || G || Y || R || Nonce)
     
     S->>S: Calcule Réponse : s = r + c * x
     
@@ -79,7 +79,7 @@ sequenceDiagram
     Note over K, S: Phase 3 : Vérification (Zero Knowledge)
     
     Note left of K: Klipper n'a jamais vu x.<br/>Il utilise Y (Public).
-    K->>K: Recalcule c' = Hash(G || Y || R || Nonce)
+    K->>K: Recalcule c' = Hash(q || G || Y || R || Nonce)
     
     K->>K: Vérifie l'équation :<br/>G * s == R + (Y * c')
     
