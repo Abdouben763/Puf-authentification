@@ -44,3 +44,49 @@ Le but : **prouver la connaissance d’une clé secrète x sans la révéler**.
 
 - Si l’égalité est vraie, la preuve est valide et le MCU est authentifié **sans révéler sa clé secrète**.
 
+```mermaid
+sequenceDiagram
+    autonumber
+    participant K as Klipper (Host)<br/>Possède Clé Publique (Y)
+    participant S as MCU <br/>Possède PUF (SRAM)
+
+    Note over K, S: Phase 1 : Challenge (Anti-Replay)
+    
+    K->>K: Génère un nombre aléatoire<br/>(Nonce)
+    K->>S: Envoie le Nonce
+    
+    Note over S: Le Nonce garantit que la<br/>preuve sera unique à cet instant T.
+
+    rect rgb(255, 245, 235)
+    Note over K, S: Phase 2 : Calcul de la Preuve (ZKP)
+    
+    S->>S: ⚙️ PUF + Helper Data → Récupère x (Clé Privée)
+    S->>S: Génère aléatoire r
+    S->>S: Calcule Engagement : R = G * r
+    
+    Note right of S: C'est ici qu'on lie le Nonce au calcul<br/>pour empêcher le Rejeu
+    S->>S: Calcule c = Hash(G || Y || R || Nonce)
+    
+    S->>S: Calcule Réponse : s = r + c * x
+    
+    S->>K: Envoie la Preuve (R, s)
+    
+    S->>S: Efface x et r de la RAM
+    Note right of S: La clé x n'existe plus en clair.
+    end
+
+    rect rgb(240, 255, 240)
+    Note over K, S: Phase 3 : Vérification (Zero Knowledge)
+    
+    Note left of K: Klipper n'a jamais vu x.<br/>Il utilise Y (Public).
+    K->>K: Recalcule c' = Hash(G || Y || R || Nonce)
+    
+    K->>K: Vérifie l'équation :<br/>G * s == R + (Y * c')
+    
+    alt Si Égalité
+        K->>K: ✅ AUTHENTIFICATION RÉUSSIE
+    else Si Différence
+        K->>K: ❌ REJET (Attaque détectée)
+    end
+    end
+
