@@ -69,6 +69,41 @@ Le projet inclut :
  * TREE.md
  * tree-md.sh*
  * Updates.md
+
+## Sources
+
+Voici la liste des sources que nous avons utilisées pour mener à bien notre projet : 
+
+### Théorie des PUF et Fuzzy Extractors
+* **Fuzzy Extractors: How to Generate Strong Keys from Biometrics and Other Noisy Data**
+    [Lire le papier](https://arxiv.org/pdf/cs/0602007)  
+    *Papier décrivant comment transformer une donnée bruitée (SRAM) en une clé cryptographique stable.*
+
+* **Physically Unclonable Functions: Constructions, Properties and Applications**
+    [Lire la thèse](http://ndl.ethernet.edu.et/bitstream/123456789/36780/1/15.pdf)  
+    *Thèse de référence validant la construction "Code-Offset" utilisée dans notre architecture.*
+
+* **Helper Data Algorithms for PUF-Based Key Generation**
+    [Lire l'analyse](https://lirias.kuleuven.be/retrieve/334181)  
+    *Vue d'ensemble et analyse comparative des algorithmes de données auxiliaires.*
+
+### Implémentation et Optimisation
+* **Low-overhead implementation of a soft decision helper data algorithm for SRAM PUFs**
+    [Lire le papier](https://pdfs.semanticscholar.org/e32c/fa715392d9aaadc5b53e5b3fba88ca4a8b7f.pdf)  
+    *Étude sur l'optimisation des algorithmes PUF pour des environnements contraints.*
+
+* **Efficient Helper Data Key Extractor on FPGAs**
+    [Lire le chapitre](https://link.springer.com/chapter/10.1007/978-3-540-85053-3_12)  
+    *Ressource utile pour l'optimisation matérielle des extracteurs de clés.*
+
+* **Software-Based PUF (Reference Implementation)**
+    [Voir le dépôt GitHub](https://github.com/Tribler/software-based-PUF)  
+    *Implémentation de référence d'une SRAM PUF logicielle (Open Source), démontrant la faisabilité sur des microcontrôleurs COTS.*
+
+### Protocole Cryptographique
+* **ZKDocs: Zero Knowledge Protocols (Schnorr)** [Documentation ZKP](https://www.zkdocs.com/docs/zkdocs/zero-knowledge-protocols/schnorr/)  
+    *Référence technique pour l'implémentation du protocole d'identification asymétrique.*
+
 ## Contributeurs
 
 - **Abderrahmane Benchikh**
