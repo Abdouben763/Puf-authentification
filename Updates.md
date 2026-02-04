@@ -1,3 +1,10 @@
+## 4 Février
+ *  Ajout d'un fichier Python "visualizer.py" permettant de générer des graphiques démontrant la faisabilité du projet :
+   - classe SMV_histo_Visualizer
+   - classe BER_evaluation_Visualizer
+
+ *  Et justifiant le choix technique du Spatial Majority Voting (SVM) :
+   - classe Theoretical_SMV_Visualizer
 
 ## 16 Janvier 
  *  Implémentation d'authentification Zero knowledge proof, selon le protocole de Schnorr non interactif dans src/authentification/src/zkp_simulation.py
