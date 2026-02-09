@@ -181,14 +181,10 @@ class BER_evaluation_Visualizer:
 
         # --- ZONES ET ANNOTATIONS ---
 
-        # 1. Ton Point de Fonctionnement Actuel
+        # 1. Point de Fonctionnement des tests
         current_raw_ber = 0.172 # 17.2%
         current_residual = output_ber[np.searchsorted(input_ber_range, current_raw_ber)]
-        ax.plot(current_raw_ber*100, current_residual, 'bo', markersize=8, label='Ton système (17.2%)')
-        ax.annotate('Nous sommes ici\n(Zone Sûre)', 
-                    xy=(current_raw_ber*100, current_residual), 
-                    xytext=(current_raw_ber*100 + 5, current_residual * 100),
-                    arrowprops=dict(facecolor='black', shrink=0.05))
+        ax.plot(current_raw_ber*100, current_residual, 'bo', markersize=8, label='Système de test (17.2%)')
 
         # 2. La Ligne de Panne (Limite ECC)
         ax.axhline(ECC_LIMIT, color='green', linestyle='--', label=f'Limite Correction ECC ({ECC_LIMIT*100}%)')
