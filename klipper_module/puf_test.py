@@ -136,33 +136,33 @@ class PUFTest:
         self.cursor.execute("REPLACE INTO mcus (mcu_id, public_key) VALUES (?, ?)", (self.enroll_mcu_id, self.pubkey_str))
         self.conn.commit()
         
-        self.gcode.respond_info(f"💾 SUCCÈS : BDD mise à jour pour '{self.enroll_mcu_id}' !")
-        self.gcode.respond_info(f"🔑 Clé Publique extraite : {self.pubkey_str[:16]}... (Taille totale: {len(self.pubkey_str)})")
+        self.gcode.respond_info(f"SUCCÈS : BDD mise à jour pour '{self.enroll_mcu_id}' !")
+        self.gcode.respond_info(f"Clé Publique extraite : {self.pubkey_str[:16]}... (Taille totale: {len(self.pubkey_str)})")
         
         return self.reactor.NEVER
 
     # Etape 2 : Lecture en bdd
     def cmd_PUF_AUTH(self, gcmd):
         if self.cmd_reconstruct is None:
-            self.gcode.respond_info("❌ ERREUR : Ce firmware ne supporte pas l'Authentification.")
+            self.gcode.respond_info("ERREUR : Ce firmware ne supporte pas l'Authentification.")
             return
         mcu_id = gcmd.get('MCU_ID', None)
         
         if not mcu_id:
-            self.gcode.respond_info("❌ Usage: PUF_AUTH MCU_ID=<nom>")
+            self.gcode.respond_info("Usage: PUF_AUTH MCU_ID=<nom>")
             return
             
-        # Requête SQLite pour trouver la clé de cette carte
+        # Requête SQLite pour trouver la clé de ce mcu
         self.cursor.execute("SELECT public_key FROM mcus WHERE mcu_id=?", (mcu_id,))
         row = self.cursor.fetchone()
         
         if not row:
-            self.gcode.respond_info(f"🚫 ERREUR: La carte '{mcu_id}' est introuvable dans la base de données SQLite.")
+            self.gcode.respond_info(f"ERREUR: La carte '{mcu_id}' est introuvable dans la base de données SQLite.")
             return
             
         # La carte existe, on charge sa clé publique
         self.current_auth_pk = row[0]
-        self.gcode.respond_info(f"🔍 Identité '{mcu_id}' trouvée en BDD. Chargement de la PUF...")
+        self.gcode.respond_info(f"Identité '{mcu_id}' trouvée en BDD. Chargement de la PUF...")
         
         self.commit_str = ""
         self.response_str = ""
@@ -187,7 +187,7 @@ class PUFTest:
             commit = int(self.commit_str, 10)
             response = int(self.response_str, 10)
         except ValueError:
-            self.gcode.respond_info("❌ ERREUR: Le MCU n'a pas répondu proprement.")
+            self.gcode.respond_info("ERREUR: Le MCU n'a pas répondu proprement.")
             return self.reactor.NEVER
 
         g_bin = self._to_unsigned_bin(self.g)
@@ -207,9 +207,9 @@ class PUFTest:
         right_side = (commit * pk_pow_c) % self.p
 
         if left_side == right_side:
-            self.gcode.respond_info(f"✅ DÉVERROUILLÉ : Preuve valide pour la carte ! ({left_side} == {right_side})")
+            self.gcode.respond_info(f"DÉVERROUILLÉ : Preuve valide pour la carte ! ({left_side} == {right_side})")
         else:
-            self.gcode.respond_info("❌ ACCÈS REFUSÉ : Usurpation matérielle détectée ! Les calculs ne correspondent pas.")
+            self.gcode.respond_info("ACCÈS REFUSÉ : Usurpation matérielle détectée ! Les calculs ne correspondent pas.")
             
         return self.reactor.NEVER
 
